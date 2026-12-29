@@ -1,14 +1,10 @@
 {
-    "go.toolsGopath": "/Users/marutaku/go",
     "files.autoSave": "afterDelay",
     "[javascript]": {
         "editor.formatOnSave": true,
         "editor.defaultFormatter": "esbenp.prettier-vscode"
     },
     "editor.suggestSelection": "first",
-    "vsintellicode.modify.editor.suggestSelection": "automaticallyOverrodeDefaultValue",
-    "python.jediEnabled": false,
-    "java.errors.incompleteClasspath.severity": "ignore",
     "[typescript]": {
         "editor.defaultFormatter": "vscode.typescript-language-features"
     },
@@ -49,7 +45,7 @@
     "git.autofetch": true,
     "color-highlight.markerType": "dot-after",
     "[typescriptreact]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
+        "editor.defaultFormatter": "vscode.typescript-language-features"
     },
     "auto-close-tag.activationOnLanguage": [
         "html.erb",
@@ -75,8 +71,6 @@
     "auto-close-tag.disableOnLanguage": [],
     "auto-close-tag.fullMode": true,
     "git.suggestSmartCommit": false,
-    "svgviewer.enableautopreview": true,
-    "svgviewer.previewcolumn": "Active",
     "notebook.cellToolbarLocation": {
         "default": "right",
         "jupyter-notebook": "left"
@@ -110,37 +104,7 @@
     "[css]": {
         "editor.defaultFormatter": "esbenp.prettier-vscode"
     },
-    "beautify.language": {
-        "js": {
-            "type": [
-                "javascript",
-                "json",
-                "jsonc"
-            ],
-            "filename": [
-                ".jshintrc",
-                ".jsbeautifyrc"
-            ]
-        },
-        "css": [
-            "css",
-            "less",
-            "scss"
-        ],
-        "html": [
-            "htm",
-            "html",
-            "erb"
-        ]
-    },
     "editor.tabSize": 2,
-    "ruby.lint": {
-        "rubocop": {
-            "useBundler": false
-        }
-    },
-    "ruby.format": "rubocop",
-    "ruby.useLanguageServer": true,
     "[ruby]": {
         "editor.defaultFormatter": "rebornix.ruby"
     },
@@ -174,11 +138,48 @@
     "[scss]": {
         "editor.defaultFormatter": "esbenp.prettier-vscode"
     },
-    "workbench.iconTheme": "eq-material-theme-icons-darker",
     "files.watcherExclude": {
         "**/.bloop": true,
         "**/.metals": true,
         "**/.ammonite": true
     },
     "hediet.vscode-drawio.resizeImages": null,
+    "flake8.enabled": false,
+    "go.toolsGopath": "/Users/marutaku/go",
+    "workbench.iconTheme": "material-icon-theme",
+    "chat.agent.enabled": true,
+    "docker.extension.enableComposeLanguageServer": false,
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "remote.autoForwardPortsSource": "hybrid",
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "[toml]": {
+        "editor.defaultFormatter": "tamasfe.even-better-toml"
+    },
+    "calva.paredit.defaultKeyMap": "strict",
+    "calva.prettyPrintingOptions": {
+        "printEngine": "pprint",
+        "enabled": true,
+        "width": 120,
+        "maxLength": 50
+    },
+    "yaml.disableSchemaDetection": [
+        "**/.github/workflows/*.yml",
+        "**/.github/workflows/*.yaml",
+        "**/.gitea/workflows/*.yml",
+        "**/.gitea/workflows/*.yaml",
+        "**/.forgejo/workflows/*.yml",
+        "**/.forgejo/workflows/*.yaml"
+    ],
+    "json.schemaDownload.trustedDomains": {
+        "https://schemastore.azurewebsites.net/": true,
+        "https://raw.githubusercontent.com/microsoft/vscode/": true,
+        "https://raw.githubusercontent.com/devcontainers/spec/": true,
+        "https://www.schemastore.org/": true,
+        "https://json.schemastore.org/": true,
+        "https://spec.openapis.org/": true,
+        "https://json-schema.org/": true,
+        "https://developer.microsoft.com/json-schemas/": true,
+        "https://biomejs.dev": true
+    },
+    "js/ts.updateImportsOnFileMove.enabled": "always",
 }

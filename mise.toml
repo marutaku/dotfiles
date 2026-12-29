@@ -1,0 +1,64 @@
+[bootstrap.packages]
+"brew:bat" = "latest"
+"brew:betterleaks" = "latest"
+"brew:cloc" = "latest"
+"brew:cookiecutter" = "latest"
+"brew:direnv" = "latest"
+"brew:fzf" = "latest"
+"brew:gh" = "latest"
+"brew:ghq" = "latest"
+"brew:gibo" = "latest"
+"brew:git" = "latest"
+"brew:git-delta" = "latest"
+"brew:git-secrets" = "latest"
+"brew:go-task" = "latest"
+"brew:hashicorp/tap/terraform" = "latest"
+"brew:jq" = "latest"
+"brew:lazygit" = "latest"
+"brew:mise" = "latest"
+"brew:mysql-client" = "latest"
+"brew:peco" = "latest"
+"brew:qemu" = "latest"
+"brew:ripgrep" = "latest"
+"brew:tree" = "latest"
+"brew:wget" = "latest"
+"brew:zplug" = "latest"
+"brew:zsh" = "latest"
+"brew-cask:cmux" = "latest"
+"brew-cask:docker-desktop" = "latest"
+"brew-cask:font-hackgen-nerd" = "latest"
+"brew-cask:gcloud-cli" = "latest"
+"brew-cask:raycast" = "latest"
+"brew-cask:slack" = "latest"
+"brew-cask:visual-studio-code" = "latest"
+"brew-cask:wezterm" = "latest"
+
+[dotfiles]
+"~/.zshrc" = { source = "config/zsh/.zshrc" }
+"~/.zprofile" = { source = "config/zsh/.zprofile" }
+"~/.config/git/config" = { source = "config/git/config" }
+"~/.config/git/ignore" = { source = "config/git/ignore" }
+"~/.gitignore_global" = { source = "config/git/gitignore_global" }
+"~/.config/mise/config.toml" = { source = "config/mise/config.toml" }
+"~/.config/wezterm" = { source = "config/wezterm" }
+"~/.config/zellij" = { source = "config/zellij" }
+"~/.config/cmux/cmux.json" = { source = "config/cmux/cmux.json" }
+"~/Library/Application Support/Code/User/settings.json" = { source = "config/vscode/settings.json" }
+"~/Library/Application Support/Code/User/keybindings.json" = { source = "config/vscode/keybindings.json" }
+
+[bootstrap.settings.macos.dock]
+orientation = "left"
+
+[bootstrap.settings.macos.finder]
+preferred_view_style = "list"
+
+[bootstrap.settings.macos.defaults]
+NSGlobalDomain = { AppleInterfaceStyle = "Dark" }
+
+[tasks.bootstrap]
+run = [
+  "git config core.hooksPath .githooks",
+  # shortcut: mise がサードパーティ tap の cask を読めない (Ruby 3 が要る) ため、直ったら [bootstrap.packages] へ移す
+  "brew list --cask ant >/dev/null 2>&1 || brew install --cask anthropics/tap/ant",
+  "xargs -n1 code --install-extension < config/vscode/extensions",
+]

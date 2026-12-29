@@ -1,0 +1,3 @@
+#!/bin/sh
+# 削除行は除き、追加と変更の行だけを検査する
+git diff --cached --no-color -U0 | sed '/^-/d' | betterleaks stdin --no-banner --redact --log-level=warn

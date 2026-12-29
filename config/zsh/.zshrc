@@ -131,20 +131,32 @@ alias dcr="docker compose run --rm"
 alias dcp="docker compose ps"
 alias dcl="docker compose logs"
 alias dcb="docker compose build"
+alias z="zellij"
 
 ## Git ##
 alias gfa="git fetch --all"
 
-# pnpm
-export PNPM_HOME="$HOME/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
-# pnpm end
+## terraform ##
+alias tf="terraform"
 
 if type mise &>/dev/null; then
   eval "$(mise activate zsh)"
   eval "$(mise activate --shims)"
 fi
-. "$HOME/.cargo/env"
+
+# 端末独自の設定をロードする
+if [ -f ~/.zshrc.local ]; then
+  source ~/.zshrc.local
+fi
+
+
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/takumimaruyama/.local/bin:$PATH"
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/Users/takumimaruyama/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/takumimaruyama/google-cloud-sdk/completion.zsh.inc'; fi
+export PATH="/Users/takumimaruyama/google-cloud-sdk/bin:$PATH"
+
+eval "$(direnv hook zsh)"

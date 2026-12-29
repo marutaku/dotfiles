@@ -1,13 +1,13 @@
 #!/bin/sh
+set -eu
 
-export DOTFILES_REPO_DIR="${REPO_DIR:-$HOME/dotfiles}"
+DOTFILES_REPO_DIR="${DOTFILES_REPO_DIR:-$HOME/codes/github.com/marutaku/dotfiles}"
 
-if [ ! -d "$REPODOTFILES_REPO_DIR_DIR" ]; then
-  echo "Cloning dotfiles..."
-  git clone https://github.com/marutaku/dotfiles.git
-else
-  echo "Updating dotfiles..."
-  git -C ${DOTFILES_REPO_DIR} pull
-fi
+command -v brew >/dev/null || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/opt/homebrew/bin/brew shellenv)"
+command -v mise >/dev/null || brew install mise
 
-sh ${DOTFILES_REPO_DIR}/script/setup.zsh
+[ -d "$DOTFILES_REPO_DIR" ] || git clone https://github.com/marutaku/dotfiles.git "$DOTFILES_REPO_DIR"
+cd "$DOTFILES_REPO_DIR"
+mise trust
+mise bootstrap

@@ -21,12 +21,12 @@ config.color_scheme = "GitHub Dark"
 
 -- font
 wezterm.font("HackGen Console NF", {weight="Bold", stretch="Normal", style="Normal"})
-config.font_size = 16
+config.font_size = 14
 config.cell_width = 1.0
 config.line_height = 1.0
 
 -- blur
-config.window_background_opacity = 0.9
+config.window_background_opacity = 0.8
 config.macos_window_background_blur = 5
 
 --[[
