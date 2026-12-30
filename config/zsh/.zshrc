@@ -153,10 +153,10 @@ fi
 
 
 # Added by Antigravity CLI installer
-export PATH="/Users/takumimaruyama/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 # The next line enables shell command completion for gcloud.
-if [ -f '/Users/takumimaruyama/google-cloud-sdk/completion.zsh.inc' ]; then . '/Users/takumimaruyama/google-cloud-sdk/completion.zsh.inc'; fi
-export PATH="/Users/takumimaruyama/google-cloud-sdk/bin:$PATH"
+if [ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]; then . "$HOME/google-cloud-sdk/completion.zsh.inc"; fi
+export PATH="$HOME/google-cloud-sdk/bin:$PATH"
 
 eval "$(direnv hook zsh)"
